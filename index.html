@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191917">
+  <title>Stock's James</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Pour l'installation sur l'écran d'accueil de l'iPhone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stock's James">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="barre">
+    <button type="button" id="theme" class="theme" aria-label="Changer entre mode clair et mode sombre"></button>
+    <a href="#/" class="titre"><img class="logo" src="images/logo-entete.png" alt="Stock's James – Vinted"></a>
+  </header>
+  <nav class="onglets">
+    <a href="#/" id="onglet-stock">Stock</a>
+    <a href="#/argent" id="onglet-argent">Finances</a>
+    <a href="#/sauvegarde" id="onglet-donnees">Données</a>
+  </nav>
+  <main id="app"></main>
+  <a href="#/nouveau" class="bouton-flottant" aria-label="Ajouter un article">+</a>
+  <div id="message" class="message" hidden></div>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

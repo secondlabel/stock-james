@@ -1,0 +1,237 @@
+/* Styles de l'application : sobres, gros boutons, pensés pour le téléphone.
+   Les couleurs viennent du logo. Pour les retoucher, il suffit de changer les valeurs ci-dessous. */
+:root {
+  --noir: #191917;          /* fond de l'en-tête (identique au logo) */
+  --foret: #1f2a24;         /* vert très sombre : textes et éléments forts */
+  --orange: #d9652e;        /* orange du logo : accents, graphique */
+  --orange-fonce: #b94f1e;  /* orange plus foncé : boutons (texte blanc bien lisible) */
+  --orange-pale: #f7e3d4;   /* orange très clair : zones mises en avant */
+  --fond: #f3eee4;          /* crème : fond de l'application, doux pour les yeux */
+  --carte: #fbf8f1;         /* crème plus clair : cartes et champs */
+  --texte: #1f2a24;
+  --gris: #6b665b;
+  --bord: #ddd5c4;
+  --danger: #b3261e;
+  --creme: #f3eee4;         /* texte clair posé sur fond vert sombre (identique dans les deux modes) */
+  --orange-texte: #b94f1e;  /* orange pour les textes et liens */
+  --neutre: #ebe4d3;        /* fond des vignettes photo */
+  --graph-sec: #1f2a24;     /* 2e couleur du graphique */
+  --p-stock-fond: #dfe5dc; --p-stock-texte: #1f2a24;
+  --p-reserve-fond: #f6d9c4; --p-reserve-texte: #8f3a12;
+  --p-vendu-fond: #e6e0d2; --p-vendu-texte: #5d584c;
+  --rappel-texte: #8f3a12;
+  --sur-vert: #b9c2ba;      /* texte secondaire sur fond vert sombre */
+  color-scheme: light;
+}
+
+/* ----- MODE SOMBRE : on ne redéfinit que les couleurs, le reste de la mise en page est identique ----- */
+:root[data-theme="dark"] {
+  --foret: #34463b;
+  --orange-pale: #3a2618;
+  --fond: #141412;
+  --carte: #201f1c;
+  --texte: #efe9dc;
+  --gris: #a39c8d;
+  --bord: #3a3731;
+  --danger: #ef7b72;
+  --orange-texte: #f0925e;
+  --neutre: #2c2a26;
+  --graph-sec: #cfc8b8;
+  --p-stock-fond: #2b3a31; --p-stock-texte: #d7e3d9;
+  --p-reserve-fond: #4a2c19; --p-reserve-texte: #f6b98f;
+  --p-vendu-fond: #34312b; --p-vendu-texte: #b8b1a1;
+  --rappel-texte: #f6b98f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: -apple-system, system-ui, sans-serif; font-size: 17px;
+  background: var(--fond); color: var(--texte);
+  padding-bottom: 100px;
+}
+a { color: var(--orange-texte); }
+[hidden] { display: none !important; }
+
+/* ----- En-tête : logo, puis onglets qui restent collés en haut de l'écran ----- */
+.barre {
+  background: var(--noir); padding: 12px 16px 6px; text-align: center;
+  padding-top: calc(12px + env(safe-area-inset-top));
+}
+.titre { display: inline-block; }
+.logo { display: block; width: 200px; max-width: 60vw; height: auto; }
+.onglets {
+  display: flex; gap: 8px; padding: 8px 16px 12px; background: var(--noir);
+  position: sticky; top: 0; z-index: 5; border-bottom: 3px solid var(--orange);
+}
+.onglets a {
+  flex: 1; text-align: center; padding: 11px 4px; color: #d8d2c4; text-decoration: none; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; font-size: 13px;
+  border: 1.5px solid #4a463f; border-radius: 10px;
+}
+.onglets a.actif { background: var(--creme); color: #1f2a24; border-color: var(--creme); }
+main { max-width: 720px; margin: 0 auto; padding: 14px; }
+
+/* ----- Boutons ----- */
+.btn {
+  display: inline-block; border: 0; border-radius: 12px; padding: 15px 18px;
+  background: var(--orange-fonce); color: #fff; font-size: 17px; font-weight: 700;
+  text-decoration: none; cursor: pointer; text-align: center;
+}
+.btn.second { background: var(--orange-pale); color: var(--orange-texte); }
+.btn.danger { background: var(--danger); }
+.btn.large { display: block; width: 100%; }
+.bouton-flottant {
+  position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 64px; height: 64px; border-radius: 50%; background: var(--orange-fonce); color: #fff;
+  font-size: 38px; line-height: 62px; text-align: center; text-decoration: none;
+  box-shadow: 0 6px 16px rgba(28, 27, 25, .35);
+}
+
+/* ----- Recherche ----- */
+.recherche {
+  width: 100%; padding: 14px; font-size: 17px; border: 1px solid var(--bord);
+  border-radius: 12px; margin-bottom: 8px; background: var(--carte);
+}
+.compte { color: var(--gris); margin: 4px 2px 10px; font-size: 15px; }
+.etiquette-numero { margin-top: 2px; color: var(--texte); }
+.recherche.numero { font-size: 30px; font-weight: 800; text-align: center; padding: 14px; border: 2px solid var(--texte); }
+
+/* ----- Liste ----- */
+.article {
+  display: flex; gap: 12px; background: var(--carte); border-radius: 14px;
+  padding: 10px; margin-bottom: 10px; text-decoration: none; color: inherit;
+  border: 1px solid var(--bord); box-shadow: 0 1px 2px rgba(31, 42, 36, .06);
+}
+.article.resultat { border: 2px solid var(--orange); background: var(--orange-pale); }
+.article.resultat .prix { font-size: 28px; color: var(--orange-texte); }
+.article.resultat .miniature { width: 96px; height: 96px; }
+.miniature {
+  width: 78px; height: 78px; border-radius: 10px; object-fit: cover;
+  background: var(--neutre); flex: none; display: flex; align-items: center;
+  justify-content: center; font-size: 30px;
+}
+.article .infos { flex: 1; min-width: 0; }
+.article .ref { font-size: 13px; color: var(--gris); font-weight: 700; letter-spacing: .5px; }
+.article .nom { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.article .details { font-size: 14px; color: var(--gris); }
+.article .bas { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.prix { font-weight: 800; }
+.pastille {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+  background: var(--p-stock-fond); color: var(--p-stock-texte); white-space: nowrap;
+}
+.pastille.en-ligne { background: var(--foret); color: var(--creme); }
+.pastille.reserve { background: var(--p-reserve-fond); color: var(--p-reserve-texte); }
+.pastille.vendu, .pastille.envoye { background: var(--p-vendu-fond); color: var(--p-vendu-texte); }
+.vide { text-align: center; color: var(--gris); padding: 40px 10px; }
+
+/* ----- Formulaire ----- */
+label { display: block; font-weight: 600; margin: 14px 0 5px; }
+input, select, textarea {
+  width: 100%; padding: 13px; font-size: 17px; border: 1px solid var(--bord);
+  border-radius: 10px; background: var(--carte); color: var(--texte); font-family: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange); outline-offset: 0; border-color: var(--orange); }
+textarea { min-height: 90px; }
+.ligne { display: flex; gap: 10px; }
+.ligne > div { flex: 1; min-width: 0; }
+.actions { display: grid; gap: 10px; margin-top: 20px; }
+fieldset { border: 1px solid var(--bord); border-radius: 12px; margin-top: 18px; background: var(--carte); }
+legend { font-weight: 800; color: var(--orange-texte); padding: 0 6px; }
+
+/* ----- Photos ----- */
+.photos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.photos .vignette { position: relative; }
+.photos img { width: 90px; height: 90px; object-fit: cover; border-radius: 10px; }
+.photos .retirer {
+  position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%;
+  border: 0; background: var(--danger); color: #fff; font-size: 16px; padding: 0;
+}
+.photo-principale { width: 100%; max-height: 380px; object-fit: contain; background: var(--neutre); border-radius: 14px; }
+.galerie { display: flex; gap: 8px; overflow-x: auto; margin: 8px 0; }
+.galerie img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; cursor: pointer; }
+
+/* ----- Fiche ----- */
+.fiche h2 { margin: 10px 0 6px; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.grille div { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 10px; }
+.grille small { display: block; color: var(--gris); font-size: 13px; }
+.notes { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 10px; margin-top: 10px; white-space: pre-wrap; }
+
+.message {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 100px;
+  background: var(--noir); color: #fff; padding: 12px 20px; border-radius: 24px; z-index: 20;
+}
+
+/* ----- Page Finances ----- */
+.periode { display: grid; gap: 8px; margin-bottom: 12px; }
+.totaux { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
+.totaux div { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.totaux small { display: block; color: var(--gris); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.totaux strong { font-size: 19px; }
+.totaux .noir { background: var(--foret); border-color: var(--foret); color: var(--creme); }
+.totaux .noir small { color: var(--sur-vert); }
+h3.section {
+  text-transform: uppercase; letter-spacing: 1.5px; font-size: 14px; margin: 24px 0 8px;
+  border-bottom: 3px solid var(--orange); padding-bottom: 4px; color: var(--texte);
+}
+table.mois { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.mois th, table.mois td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--bord); }
+table.mois th:first-child, table.mois td:first-child { text-align: left; }
+table.mois tfoot td { font-weight: 800; border-top: 2px solid var(--texte); border-bottom: 0; }
+.legende { font-size: 13px; color: var(--gris); display: flex; gap: 14px; margin: 4px 0 12px; }
+.legende i { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; border-radius: 3px; }
+.vente { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--bord); text-decoration: none; color: inherit; }
+.vente .gauche { min-width: 0; }
+.vente .gauche div:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vente small { color: var(--gris); }
+.vente .droite { text-align: right; white-space: nowrap; }
+.benef-neg { color: var(--danger); }
+svg[role="img"] { display: block; max-width: 520px; margin: 0 auto; }
+
+/* ----- Page Données (sauvegarde) et bandeau de rappel ----- */
+.carte-info { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 12px; line-height: 1.5; }
+.aide { color: var(--gris); font-size: 15px; line-height: 1.45; margin: 6px 0 12px; }
+.rappel {
+  display: block; background: var(--orange-pale); border: 1.5px solid var(--orange); color: var(--rappel-texte);
+  border-radius: 12px; padding: 12px; margin-bottom: 14px; text-decoration: none; font-size: 15px; line-height: 1.4;
+}
+label.btn { cursor: pointer; }
+
+/* ----- Panneau de filtres et tri ----- */
+.panneau { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; margin-bottom: 8px; }
+.panneau summary { padding: 14px; font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+.panneau summary::-webkit-details-marker { display: none; }
+.panneau summary::after { content: "▾"; margin-left: auto; color: var(--gris); }
+.panneau[open] summary::after { content: "▴"; }
+.panneau .filtres { padding: 0 14px 14px; }
+.badge { background: var(--orange-fonce); color: #fff; border-radius: 20px; min-width: 24px; padding: 1px 8px; font-size: 14px; text-align: center; }
+
+/* ----- Actions rapides sur la fiche ----- */
+.statuts { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-statut {
+  flex: 1 1 45%; padding: 14px 8px; font-size: 16px; font-weight: 600; border-radius: 12px;
+  border: 1.5px solid var(--bord); background: var(--carte); color: var(--texte); cursor: pointer;
+}
+.btn-statut.courant { background: var(--foret); color: var(--creme); border-color: var(--foret); }
+dialog { border: 0; border-radius: 16px; padding: 18px; width: min(92vw, 420px); background: var(--fond); color: var(--texte); }
+dialog::backdrop { background: rgba(25, 25, 23, .6); }
+dialog h3 { margin: 0 0 4px; }
+
+/* ----- Tableau de bord ----- */
+.tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tuile { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 14px 12px; }
+.tuile small { display: block; color: var(--gris); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+.tuile strong { display: block; font-size: 28px; margin: 2px 0; }
+.tuile em { display: block; font-style: normal; color: var(--gris); font-size: 13px; }
+.tuile.noir { background: var(--foret); border-color: var(--foret); color: var(--creme); }
+.tuile.noir small, .tuile.noir em { color: var(--sur-vert); }
+h3.section .badge { margin-left: 6px; vertical-align: 1px; text-transform: none; letter-spacing: 0; }
+
+/* ----- Bouton clair / sombre ----- */
+.barre { position: relative; }
+.theme {
+  position: absolute; right: 12px; top: calc(10px + env(safe-area-inset-top));
+  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #4a463f;
+  background: transparent; font-size: 20px; line-height: 1; cursor: pointer; padding: 0;
+}
