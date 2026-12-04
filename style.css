@@ -57,8 +57,13 @@ a { color: var(--orange-texte); }
   background: var(--noir); padding: 12px 16px 6px; text-align: center;
   padding-top: calc(12px + env(safe-area-inset-top));
 }
-.titre { display: inline-block; }
-.logo { display: block; width: 200px; max-width: 60vw; height: auto; }
+.titre { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; padding: 2px 8px 6px; }
+.etiquette { width: 40px; height: 40px; display: block; }
+.marque {
+  font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-weight: 700; font-size: 26px; letter-spacing: 5px; text-transform: uppercase; color: var(--creme); line-height: 1.1;
+}
+.marque b { color: var(--orange); font-weight: 700; }
 .onglets {
   display: flex; gap: 8px; padding: 8px 16px 12px; background: var(--noir);
   position: sticky; top: 0; z-index: 5; border-bottom: 3px solid var(--orange);

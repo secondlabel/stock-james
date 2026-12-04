@@ -561,6 +561,9 @@ async function pageArgent() {
 }
 
 // ---------- Sauvegarde, restauration, export CSV ----------
+// Identifiant écrit dans les fichiers de sauvegarde. Il garde l'ancien nom du projet pour que
+// les sauvegardes faites avant le changement de nom restent restaurables : ne pas le modifier.
+const FORMAT_SAUVEGARDE = 'stock-james';
 const RAPPEL_JOURS = 7; // au-delà, l'appli rappelle de sauvegarder
 const SEUIL_ANCIEN_JOURS = 60; // un article non vendu depuis plus de 60 jours apparaît dans "à relancer"
 
@@ -641,11 +644,11 @@ async function pageSauvegarde() {
 
   $('#sauver').onclick = async () => {
     const donnees = {
-      format: 'stock-james', version: 1, date: new Date().toISOString(),
+      format: FORMAT_SAUVEGARDE, version: 1, date: new Date().toISOString(),
       compteur: (await DB.reglage('compteur')) || 0,
       articles: await DB.tous(),
     };
-    const nom = `stock-james-sauvegarde-${aujourdhui()}.json`;
+    const nom = `second-label-sauvegarde-${aujourdhui()}.json`;
     if (await donnerFichier(nom, JSON.stringify(donnees), 'application/json')) {
       await DB.definirReglage('derniereSauvegarde', aujourdhui());
       message('Sauvegarde créée ✔');
@@ -654,7 +657,7 @@ async function pageSauvegarde() {
   };
 
   $('#exporter').onclick = async () => {
-    const nom = `stock-james-inventaire-${aujourdhui()}.csv`;
+    const nom = `second-label-inventaire-${aujourdhui()}.csv`;
     if (await donnerFichier(nom, construireCsv(await DB.tous()), 'text/csv')) message('Export créé ✔');
   };
 
@@ -675,8 +678,8 @@ async function pageSauvegarde() {
     if (!fichier) return;
     let donnees;
     try { donnees = JSON.parse(await fichier.text()); } catch (err) { donnees = null; }
-    if (!donnees || donnees.format !== 'stock-james' || !Array.isArray(donnees.articles)) {
-      alert("Ce fichier n'est pas une sauvegarde de Stock's James.");
+    if (!donnees || donnees.format !== FORMAT_SAUVEGARDE || !Array.isArray(donnees.articles)) {
+      alert("Ce fichier n'est pas une sauvegarde de Second Label.");
       return;
     }
     const actuels = (await DB.tous()).length;

@@ -5,11 +5,11 @@
 // (et on en garde une copie). Sans réseau, on utilise la copie. Les mises à jour arrivent donc seules.
 // Pour forcer un nettoyage complet un jour, il suffit de changer le numéro de VERSION ci-dessous.
 
-const VERSION = 'v1';
-const CACHE = 'stock-james-' + VERSION;
+const VERSION = 'v2';
+const CACHE = 'second-label-' + VERSION;
 const FICHIERS = [
   './', 'index.html', 'style.css', 'theme.js', 'db.js', 'app.js', 'manifest.webmanifest',
-  'images/logo-entete.png', 'images/favicon.png', 'images/apple-touch-icon.png',
+  'images/favicon.png', 'images/apple-touch-icon.png',
   'images/icone-192.png', 'images/icone-512.png',
 ];
 

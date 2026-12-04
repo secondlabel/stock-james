@@ -1,4 +1,4 @@
-# 👕 Stock's James – gestion de stock Vinted
+# 🏷️ Second Label – gestion de stock
 
 Une petite application pour retrouver très vite n'importe quel vêtement (prix, emplacement, taille, statut…)
 et suivre ses ventes. Elle s'utilise surtout sur **iPhone**, s'installe sur l'écran d'accueil comme une vraie
@@ -39,7 +39,7 @@ La solution : **sauvegarde régulièrement** (l'appli te le rappelle après 7 jo
 
 1. Onglet **Données** → **Sauvegarder mes données**.
 2. Sur iPhone, une fenêtre s'ouvre : choisis **Enregistrer dans Fichiers** (de préférence **iCloud Drive**).
-3. Un fichier `stock-james-sauvegarde-AAAA-MM-JJ.json` est créé. Il contient tous les articles **et les photos**.
+3. Un fichier `second-label-sauvegarde-AAAA-MM-JJ.json` est créé. Il contient tous les articles **et les photos**.
 
 **Pour restaurer** (nouveau téléphone, problème…) : onglet **Données** → **Choisir un fichier de sauvegarde** →
 sélectionne le fichier. Attention, cela **remplace** tout ce qui est dans l'appli (une confirmation est demandée).
@@ -62,7 +62,7 @@ propre navigateur, jamais les tiennes).
 
 ### B. Créer le « dépôt » (le dossier en ligne)
 1. Une fois connecté, clique sur le **+** en haut à droite → **New repository**.
-2. **Repository name** : `stock-james`
+2. **Repository name** : `stock-james` (ce nom n'apparaît que dans l'adresse web ; il ne change pas le nom affiché de l'appli)
 3. Laisse **Public** coché (obligatoire pour l'hébergement gratuit).
 4. Clique sur **Create repository**.
 
@@ -87,7 +87,7 @@ propre navigateur, jamais les tiennes).
 1. Sur l'iPhone, ouvre l'adresse ci-dessus **avec Safari** (pas Chrome : seule Safari permet l'installation).
 2. Touche le bouton **Partager** (le carré avec une flèche vers le haut).
 3. Fais défiler et touche **Sur l'écran d'accueil**, puis **Ajouter**.
-4. Ouvre l'appli **depuis la nouvelle icône** (badge orange « SJ »). Elle s'ouvre en plein écran.
+4. Ouvre l'appli **depuis la nouvelle icône** (étiquette orange « Second Label »). Elle s'ouvre en plein écran.
 
 **Important** : utilise toujours l'icône de l'écran d'accueil. Les données de l'appli installée sont séparées de
 celles de Safari (et de celles de ton Mac) : si tu as testé ailleurs, rien n'est repris automatiquement.
@@ -95,6 +95,16 @@ celles de Safari (et de celles de ton Mac) : si tu as testé ailleurs, rien n'es
 ### F. Premier démarrage : effacer les articles d'exemple
 Au premier lancement, 11 articles d'exemple sont créés pour que tu puisses essayer. Quand tu as fini :
 onglet **Données** → **Tout effacer et repartir de zéro** (deux confirmations). La numérotation repart à `JV-0001`.
+
+---
+
+> **Ne renomme pas le dépôt GitHub** : l'adresse de l'appli changerait, et les données de l'iPhone sont liées
+> à l'adresse (elles seraient perdues). Le nom affiché (« Second Label ») se change dans les fichiers, pas dans l'adresse.
+
+### G. Changer le nom ou l'icône sur l'iPhone
+Le nom et l'icône de l'écran d'accueil sont mémorisés **au moment de l'installation**. Après un changement de nom
+ou de logo : (1) fais une **sauvegarde**, (2) supprime l'icône de l'écran d'accueil, (3) réinstalle l'appli depuis Safari,
+(4) **restaure** la sauvegarde (Données → Choisir un fichier de sauvegarde).
 
 ---
 
@@ -140,14 +150,14 @@ Aucune installation, aucun outil de compilation : ce sont de simples fichiers.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Squelette de la page (en-tête, onglets) |
+| `index.html` | Squelette de la page (en-tête avec le nom Second Label, onglets) |
 | `style.css` | Toutes les couleurs et la mise en page (couleurs en haut du fichier, dont le mode sombre) |
 | `app.js` | L'application : liste, fiches, formulaire, finances, sauvegarde |
 | `db.js` | Stockage des données dans le téléphone (IndexedDB) |
 | `theme.js` | Mode clair / sombre |
 | `sw.js` | Permet d'ouvrir l'appli sans connexion |
 | `manifest.webmanifest` | Nom et icône de l'appli installée |
-| `images/` | Logo et icônes (`images/modeles` : tes 3 logos d'origine) |
+| `images/` | Icônes de l'appli (`images/modeles` : les anciens logos « Stock's James », inutilisés) |
 | `lancer.command` | Lance l'appli sur le Mac pour tester |
 
 Réglages faciles à changer au début de `app.js` : listes des statuts, états, catégories, tailles proposées,

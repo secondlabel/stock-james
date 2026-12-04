@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#191917">
-  <title>Stock's James</title>
+  <title>Second Label</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <!-- Pour l'installation sur l'écran d'accueil de l'iPhone -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Stock's James">
+  <meta name="apple-mobile-web-app-title" content="Second Label">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
@@ -19,7 +19,10 @@
 <body>
   <header class="barre">
     <button type="button" id="theme" class="theme" aria-label="Changer entre mode clair et mode sombre"></button>
-    <a href="#/" class="titre"><img class="logo" src="images/logo-entete.png" alt="Stock's James – Vinted"></a>
+    <a href="#/" class="titre" aria-label="Second Label – accueil">
+      <svg class="etiquette" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8a4 4 0 0 1 4-4h13l19 19a4 4 0 0 1 0 5.7L28.7 42a4 4 0 0 1-5.7 0L6 25z" fill="#d9652e"/><circle cx="15" cy="14" r="3.5" fill="#191917"/></svg>
+      <span class="marque">Second <b>Label</b></span>
+    </a>
   </header>
   <nav class="onglets">
     <a href="#/" id="onglet-stock">Stock</a>

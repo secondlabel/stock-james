@@ -1,7 +1,7 @@
 {
-  "name": "Stock's James",
-  "short_name": "Stock's James",
-  "description": "Gestion de stock de vêtements d'occasion (Vinted)",
+  "name": "Second Label",
+  "short_name": "Second Label",
+  "description": "Gestion de stock Second Label",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
